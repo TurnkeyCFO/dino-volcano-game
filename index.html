@@ -12,8 +12,7 @@ canvas { display: block; }
 
 #roarBtn {
   position: absolute;
-  bottom: 28px;
-  left: 50%;
+  bottom: 28px; left: 50%;
   transform: translateX(-50%);
   font-size: clamp(22px, 4vw, 40px);
   padding: clamp(14px, 2vh, 22px) clamp(36px, 5vw, 65px);
@@ -21,133 +20,88 @@ canvas { display: block; }
   color: white;
   border: 4px solid rgba(255,140,80,0.7);
   border-radius: 60px;
-  cursor: pointer;
-  z-index: 20;
-  font-weight: 900;
-  letter-spacing: 3px;
+  cursor: pointer; z-index: 20;
+  font-weight: 900; letter-spacing: 3px;
   text-shadow: 0 2px 5px rgba(0,0,0,0.6);
   box-shadow: 0 8px 28px rgba(255,80,0,0.55), inset 0 2px 0 rgba(255,255,255,0.2);
   transition: transform 0.1s, box-shadow 0.1s;
-  font-family: inherit;
-  display: none;
+  font-family: inherit; display: none;
+  animation: btnPulse 1.2s ease-in-out infinite;
+}
+@keyframes btnPulse {
+  0%,100% { box-shadow: 0 8px 28px rgba(255,80,0,0.55), inset 0 2px 0 rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 8px 40px rgba(255,80,0,0.9), 0 0 0 8px rgba(255,100,0,0.2), inset 0 2px 0 rgba(255,255,255,0.2); }
 }
 #roarBtn:hover:not(:disabled) {
   transform: translateX(-50%) scale(1.07) translateY(-3px);
-  box-shadow: 0 14px 38px rgba(255,80,0,0.75);
+  box-shadow: 0 14px 38px rgba(255,80,0,0.8);
+  animation: none;
 }
-#roarBtn:active:not(:disabled) { transform: translateX(-50%) scale(0.95); }
-#roarBtn:disabled { opacity: 0.35; cursor: not-allowed; transform: translateX(-50%); }
+#roarBtn:active:not(:disabled) { transform: translateX(-50%) scale(0.95); animation: none; }
+#roarBtn:disabled { opacity: 0.3; cursor: not-allowed; transform: translateX(-50%); animation: none; }
 
 #instrBar {
   position: absolute;
-  top: 14px; left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0,0,0,0.6);
+  top: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.65);
   backdrop-filter: blur(6px);
-  padding: 10px 26px;
-  border-radius: 40px;
-  font-size: clamp(14px, 2.2vw, 22px);
-  font-weight: 800;
-  color: #fff;
-  z-index: 20;
-  white-space: nowrap;
-  border: 2px solid rgba(255,255,255,0.18);
-  display: none;
+  padding: 10px 26px; border-radius: 40px;
+  font-size: clamp(14px, 2.2vw, 22px); font-weight: 800;
+  color: #fff; z-index: 20; white-space: nowrap;
+  border: 2px solid rgba(255,255,255,0.18); display: none;
 }
-
 #scoreDisplay {
-  position: absolute;
-  top: 14px; right: 18px;
-  font-size: clamp(18px, 2.8vw, 28px);
-  font-weight: 900;
-  color: #fff;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
-  z-index: 20;
-  display: none;
+  position: absolute; top: 14px; right: 18px;
+  font-size: clamp(18px, 2.8vw, 28px); font-weight: 900;
+  color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  z-index: 20; display: none;
 }
 
-/* Title Screen */
+/* Title */
 #titleScreen {
   position: absolute; inset: 0;
-  background: linear-gradient(170deg, rgba(5,0,30,0.88) 0%, rgba(40,5,0,0.92) 100%);
+  background: linear-gradient(170deg, rgba(5,0,30,0.9), rgba(40,5,0,0.93));
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  z-index: 50; color: #fff;
-  text-align: center; padding: 24px;
+  z-index: 50; color: #fff; text-align: center; padding: 24px;
 }
-#titleScreen .big-emoji {
-  font-size: clamp(64px, 14vw, 110px);
-  animation: titleBounce 1.6s ease-in-out infinite;
-  line-height: 1;
-}
-@keyframes titleBounce {
-  0%,100% { transform: scale(1) translateY(0); }
-  50% { transform: scale(1.09) translateY(-8px); }
-}
+#titleScreen .big-emoji { font-size: clamp(64px,14vw,110px); animation: bounce 1.6s ease-in-out infinite; line-height:1; }
+@keyframes bounce { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.09) translateY(-8px);} }
 #titleScreen h1 {
-  font-size: clamp(30px, 7vw, 70px);
-  font-weight: 900;
-  background: linear-gradient(135deg, #ff9900, #ffee00, #ff4400);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin: 12px 0 16px;
-  filter: drop-shadow(0 0 18px rgba(255,140,0,0.7));
+  font-size: clamp(28px,7vw,68px); font-weight: 900;
+  background: linear-gradient(135deg,#ff9900,#ffee00,#ff4400);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin: 12px 0 16px; filter: drop-shadow(0 0 18px rgba(255,140,0,0.7));
 }
-#titleScreen .desc {
-  font-size: clamp(15px, 2.8vw, 24px);
-  line-height: 1.75;
-  max-width: 520px;
-  color: #fff;
-  margin-bottom: 32px;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-}
+#titleScreen .desc { font-size: clamp(14px,2.6vw,23px); line-height: 1.8; max-width: 540px; color: #fff; margin-bottom: 32px; }
 #startBtn {
-  font-size: clamp(20px, 3.8vw, 36px);
-  padding: clamp(14px, 2vh, 20px) clamp(40px, 6vw, 68px);
-  background: linear-gradient(145deg, #00cc44, #009933);
+  font-size: clamp(20px,3.8vw,36px);
+  padding: clamp(14px,2vh,20px) clamp(40px,6vw,68px);
+  background: linear-gradient(145deg,#00cc44,#009933);
   color: #fff; border: none; border-radius: 60px;
-  cursor: pointer; font-weight: 900; font-family: inherit;
-  letter-spacing: 2px;
+  cursor: pointer; font-weight: 900; font-family: inherit; letter-spacing: 2px;
   box-shadow: 0 8px 28px rgba(0,200,80,0.5), inset 0 2px 0 rgba(255,255,255,0.2);
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition: transform 0.1s;
 }
-#startBtn:hover {
-  transform: scale(1.07) translateY(-3px);
-  box-shadow: 0 14px 38px rgba(0,200,80,0.7);
-}
+#startBtn:hover { transform: scale(1.07) translateY(-3px); }
 #startBtn:active { transform: scale(0.95); }
 
-/* Results Screen */
+/* Results */
 #resultsScreen {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.82);
+  position: absolute; inset: 0; background: rgba(0,0,0,0.82);
   display: none; flex-direction: column;
   align-items: center; justify-content: center;
-  z-index: 50; color: #fff;
-  text-align: center; padding: 24px;
+  z-index: 50; color: #fff; text-align: center; padding: 24px;
 }
-#resultsScreen .res-emoji {
-  font-size: clamp(60px, 13vw, 105px);
-  margin-bottom: 10px;
-  animation: titleBounce 1.4s ease-in-out infinite;
-}
-#resultsScreen h2 {
-  font-size: clamp(28px, 6.5vw, 68px);
-  font-weight: 900; margin-bottom: 12px;
-}
-#resultsScreen p {
-  font-size: clamp(16px, 3vw, 28px);
-  margin-bottom: 32px;
-  max-width: 460px; line-height: 1.5;
-}
+#resultsScreen .res-emoji { font-size: clamp(60px,13vw,105px); margin-bottom: 10px; animation: bounce 1.4s ease-in-out infinite; }
+#resultsScreen h2 { font-size: clamp(26px,6.5vw,66px); font-weight: 900; margin-bottom: 12px; }
+#resultsScreen p { font-size: clamp(15px,3vw,26px); margin-bottom: 32px; max-width: 460px; line-height: 1.5; }
 #playAgainBtn {
-  font-size: clamp(20px, 3.8vw, 36px);
-  padding: clamp(14px, 2vh, 20px) clamp(40px, 6vw, 68px);
-  background: linear-gradient(145deg, #4488ff, #2255cc);
+  font-size: clamp(20px,3.8vw,36px);
+  padding: clamp(14px,2vh,20px) clamp(40px,6vw,68px);
+  background: linear-gradient(145deg,#4488ff,#2255cc);
   color: #fff; border: none; border-radius: 60px;
-  cursor: pointer; font-weight: 900; font-family: inherit;
-  letter-spacing: 2px;
+  cursor: pointer; font-weight: 900; font-family: inherit; letter-spacing: 2px;
   box-shadow: 0 8px 28px rgba(68,136,255,0.5);
   transition: transform 0.1s;
 }
@@ -159,28 +113,25 @@ canvas { display: block; }
 <div id="game">
   <canvas id="c"></canvas>
 
-  <!-- Title -->
   <div id="titleScreen">
     <div class="big-emoji">🌋</div>
     <h1>Volcano Dragons!</h1>
     <div class="desc">
-      🦕 The dinosaur ROARS...<br>
-      🌋 The volcano EXPLODES with lava!<br>
-      🐉 Save the nice dragons before the lava gets them!
+      🐉 The dragons breathe FIRE at the volcano...<br>
+      🌋 ...and it EXPLODES with lava!<br>
+      🦕 Help the dinosaurs ESCAPE before the lava gets them!
     </div>
     <button id="startBtn">🎮 Let's Play!</button>
   </div>
 
-  <!-- Game UI -->
-  <div id="instrBar">🦕 Press ROAR to wake up the volcano!</div>
-  <div id="scoreDisplay">🐉 0 / 4</div>
-  <button id="roarBtn">🦕 ROAR! 🌋</button>
+  <div id="instrBar">🐉 Press ROAR — the dragons will blow up the volcano!</div>
+  <div id="scoreDisplay">🦕 0 / 4</div>
+  <button id="roarBtn">🦕 ROAR! 🔥</button>
 
-  <!-- Results -->
   <div id="resultsScreen">
     <div class="res-emoji" id="resEmoji">🏆</div>
     <h2 id="resTitle">Amazing!</h2>
-    <p id="resText">You saved all the dragons!</p>
+    <p id="resText">All dinosaurs escaped!</p>
     <button id="playAgainBtn">🔄 Play Again!</button>
   </div>
 </div>
@@ -189,16 +140,15 @@ canvas { display: block; }
 'use strict';
 
 // ============================================================
-//  VOLCANO DRAGONS — a game for brave 6-year-olds 🐉
+//  VOLCANO DRAGONS v2
+//  🐉 Dragons breathe fire → volcano explodes
+//  🦕 Click dinosaurs to help them escape!
 // ============================================================
 
 const canvas = document.getElementById('c');
 const ctx    = canvas.getContext('2d');
 
-function resize() {
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 resize();
 window.addEventListener('resize', resize);
 
@@ -208,540 +158,530 @@ function getAC() {
   if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
   return AC;
 }
-function tone(freq, type, dur, vol = 0.38) {
-  const ac = getAC();
-  const o = ac.createOscillator(), g = ac.createGain();
-  o.connect(g); g.connect(ac.destination);
-  o.type = type; o.frequency.value = freq;
-  g.gain.setValueAtTime(vol, ac.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-  o.start(); o.stop(ac.currentTime + dur);
-}
-function burst(dur, vol = 1.2, lp = 260) {
-  const ac = getAC();
-  const sz = Math.ceil(ac.sampleRate * dur);
-  const buf = ac.createBuffer(1, sz, ac.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < sz; i++) d[i] = (Math.random()*2-1) * (1 - i/sz);
-  const src = ac.createBufferSource(); src.buffer = buf;
-  const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp;
-  const g = ac.createGain(); g.gain.value = vol;
-  src.connect(f); f.connect(g); g.connect(ac.destination);
-  src.start(); src.stop(ac.currentTime + dur);
-}
+
+// Real beefy ROAR — layered oscillators + filtered noise + LFO wobble
 function sfxRoar() {
-  [85, 65, 48].forEach((hz, i) => setTimeout(() => {
-    tone(hz, 'sawtooth', 0.55, 0.55);
-    burst(0.5, 0.3, 180);
-  }, i * 380));
-}
-function sfxBoom() {
-  burst(2, 1.4, 130);
-  [75, 48, 30].forEach((hz, i) => setTimeout(() => tone(hz, 'sine', 0.7, 0.4), i*90));
-}
-function sfxSave() {
-  [523, 659, 784, 1047].forEach((hz, i) => setTimeout(() => tone(hz, 'sine', 0.22, 0.3), i*65));
-}
-function sfxHit() {
-  tone(170, 'square', 0.45, 0.38);
-  setTimeout(() => burst(0.35, 0.5, 300), 30);
-}
-function sfxWin() {
-  [523,659,784,659,784,1047,1047].forEach((hz,i) => setTimeout(() => tone(hz,'sine',0.22,0.34), i*120));
+  const ac = getAC();
+  const now = ac.currentTime;
+  const dur = 2.2;
+
+  // Deep sub rumble
+  const sub = ac.createOscillator(); const subG = ac.createGain();
+  sub.type = 'sine';
+  sub.frequency.setValueAtTime(55, now);
+  sub.frequency.exponentialRampToValueAtTime(38, now + dur);
+  subG.gain.setValueAtTime(0, now);
+  subG.gain.linearRampToValueAtTime(0.7, now + 0.12);
+  subG.gain.setValueAtTime(0.7, now + dur - 0.4);
+  subG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  sub.connect(subG); subG.connect(ac.destination);
+  sub.start(now); sub.stop(now + dur);
+
+  // Growl layer (sawtooth, LFO-modulated)
+  const growl = ac.createOscillator(); const growlG = ac.createGain();
+  const lfo   = ac.createOscillator(); const lfoG   = ac.createGain();
+  growl.type = 'sawtooth';
+  growl.frequency.setValueAtTime(110, now);
+  growl.frequency.exponentialRampToValueAtTime(65, now + dur);
+  lfo.type = 'sine'; lfo.frequency.value = 7;
+  lfoG.gain.value = 18;
+  lfo.connect(lfoG); lfoG.connect(growl.frequency);
+  growlG.gain.setValueAtTime(0, now);
+  growlG.gain.linearRampToValueAtTime(0.5, now + 0.2);
+  growlG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  growl.connect(growlG); growlG.connect(ac.destination);
+  lfo.start(now); lfo.stop(now + dur);
+  growl.start(now); growl.stop(now + dur);
+
+  // Breath / texture noise through bandpass
+  const bsz = Math.ceil(ac.sampleRate * dur);
+  const buf  = ac.createBuffer(1, bsz, ac.sampleRate);
+  const bd   = buf.getChannelData(0);
+  for (let i = 0; i < bsz; i++) bd[i] = (Math.random()*2-1) * Math.sin((i/bsz)*Math.PI);
+  const nSrc = ac.createBufferSource(); nSrc.buffer = buf;
+  const nFilt = ac.createBiquadFilter(); nFilt.type = 'bandpass'; nFilt.frequency.value = 320; nFilt.Q.value = 0.6;
+  const nG = ac.createGain();
+  nG.gain.setValueAtTime(0, now);
+  nG.gain.linearRampToValueAtTime(0.35, now + 0.1);
+  nG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  nSrc.connect(nFilt); nFilt.connect(nG); nG.connect(ac.destination);
+  nSrc.start(now); nSrc.stop(now + dur);
+
+  // High crackle / roar harmonic
+  const hi = ac.createOscillator(); const hiG = ac.createGain();
+  hi.type = 'sawtooth';
+  hi.frequency.setValueAtTime(220, now + 0.05);
+  hi.frequency.exponentialRampToValueAtTime(130, now + dur);
+  hiG.gain.setValueAtTime(0, now);
+  hiG.gain.linearRampToValueAtTime(0.22, now + 0.15);
+  hiG.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.75);
+  hi.connect(hiG); hiG.connect(ac.destination);
+  hi.start(now); hi.stop(now + dur);
 }
 
-// ---- Game state ----
-let STATE = 'title';   // title | ready | roaring | erupting | over
+function sfxBoom() {
+  const ac = getAC(); const now = ac.currentTime;
+  const bsz = Math.ceil(ac.sampleRate * 2);
+  const buf  = ac.createBuffer(1, bsz, ac.sampleRate);
+  const d    = buf.getChannelData(0);
+  for (let i = 0; i < bsz; i++) d[i] = (Math.random()*2-1) * (1 - i/bsz);
+  const src = ac.createBufferSource(); src.buffer = buf;
+  const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 160;
+  const g = ac.createGain(); g.gain.setValueAtTime(1.8, now); g.gain.exponentialRampToValueAtTime(0.001, now+2);
+  src.connect(f); f.connect(g); g.connect(ac.destination);
+  src.start(now); src.stop(now+2);
+  [65,45,30].forEach((hz,i)=>setTimeout(()=>{ const o=ac.createOscillator(),gn=ac.createGain(); o.type='sine'; o.frequency.value=hz; gn.gain.setValueAtTime(0.5,ac.currentTime); gn.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.8); o.connect(gn); gn.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.8); },i*80));
+}
+
+function sfxFireBreath() {
+  const ac = getAC(); const now = ac.currentTime;
+  const bsz = Math.ceil(ac.sampleRate * 0.6);
+  const buf = ac.createBuffer(1, bsz, ac.sampleRate);
+  const d   = buf.getChannelData(0);
+  for (let i=0;i<bsz;i++) d[i]=(Math.random()*2-1)*(1-i/bsz)*0.8;
+  const src=ac.createBufferSource(); src.buffer=buf;
+  const f=ac.createBiquadFilter(); f.type='bandpass'; f.frequency.value=800; f.Q.value=0.4;
+  const g=ac.createGain(); g.gain.value=0.55;
+  src.connect(f); f.connect(g); g.connect(ac.destination);
+  src.start(now); src.stop(now+0.6);
+}
+
+function sfxSave() {
+  [523,659,784,1047].forEach((hz,i)=>setTimeout(()=>{ const ac=getAC(); const o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=hz; g.gain.setValueAtTime(0.32,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.22); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.22); },i*65));
+}
+
+function sfxHit() {
+  const ac=getAC(); const o=ac.createOscillator(),g=ac.createGain();
+  o.type='square'; o.frequency.setValueAtTime(160,ac.currentTime); o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+0.5);
+  g.gain.setValueAtTime(0.4,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.5);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.5);
+}
+
+function sfxWin() {
+  [523,659,784,659,784,1047,1047].forEach((hz,i)=>setTimeout(()=>{ const ac=getAC(); const o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=hz; g.gain.setValueAtTime(0.34,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.22); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.22); },i*120));
+}
+
+// ---- State ----
+let STATE = 'title';  // title | ready | roaring | erupting | over
 let savedCount = 0;
-let lavaP = 0;         // 0..1
+let lavaP = 0;
 let eruptStart = 0;
 const ERUPT_MS = 9500;
 
-// Volcano geometry (set in draw)
-let V = {};
-
-const EMOJIS  = ['🐉','🐲','🐉','🐲'];
-const DRAGON_COLORS = ['#ff4466','#44aaff','#44dd66','#ffaa00'];
-let dragons = [];
+let V = {};         // volcano geometry cache
+let dinos = [];     // clickable dinos to save
+let dragonData = []; // decorative fire-breathing dragons
 let particles = [];
 let eruptInterval = null;
+let fireBreathParticles = [];
 
-// ---- Dragon builder ----
-function buildDragons() {
+// ---- Build entities ----
+function buildScene() {
   const W = canvas.width, H = canvas.height;
   const groundY = H - 80;
   const cx = W / 2;
   const vh  = Math.min(H * 0.53, 390);
   const vbw = vh * 0.58;
+  const craterY = groundY - vh;
 
-  // Positions: on or just off the volcano slopes
-  const specs = [
-    { x: cx - vbw*0.44, y: groundY - vh*0.39, dist: 0.37 },
-    { x: cx - vbw*0.82, y: groundY - vh*0.13, dist: 0.71 },
-    { x: cx + vbw*0.38, y: groundY - vh*0.39, dist: 0.37 },
-    { x: cx + vbw*0.76, y: groundY - vh*0.13, dist: 0.71 },
+  // Dragons on the volcano slopes (not clickable — they cause the eruption)
+  dragonData = [
+    { x: cx - vbw*0.52, y: craterY + vh*0.40, facing: 'right', fireAngle: 0.3  }, // left slope, fires toward crater
+    { x: cx + vbw*0.46, y: craterY + vh*0.40, facing: 'left',  fireAngle: Math.PI - 0.3 }, // right slope
   ];
 
-  dragons = specs.map((s, i) => ({
-    ...s,
-    emoji: EMOJIS[i],
-    color: DRAGON_COLORS[i],
-    st: 'alive',        // alive | saved | hit
-    bob: i * 1.35,      // bob phase offset
+  // Dinos at ground level — THESE need saving
+  const dinoEmojis = ['🦕','🦖','🦕','🦖'];
+  const dinoSpecs = [
+    { xF: -1.28, dist: 0.70 },
+    { xF: -0.62, dist: 0.38 },
+    { xF:  0.55, dist: 0.38 },
+    { xF:  1.22, dist: 0.70 },
+  ];
+  dinos = dinoSpecs.map((s, i) => ({
+    x: cx + vbw * s.xF,
+    y: groundY - 8,
+    dist: s.dist,
+    emoji: dinoEmojis[i],
+    st: 'alive',   // alive | saved | hit
+    bob: i * 1.4,
     savedAt: 0,
     hitAt: 0,
   }));
 }
 
 // ---- Particles ----
-function addPart(x, y, vx, vy, col, sz, life) {
-  particles.push({ x, y, vx, vy, col, sz, life, born: Date.now() });
+function addPart(x,y,vx,vy,col,sz,life) {
+  particles.push({x,y,vx,vy,col,sz,life,born:Date.now()});
 }
 function spawnBurst() {
   if (!V.cx) return;
-  const { cx, craterY } = V;
-  for (let i = 0; i < 7; i++) {
-    const a = -Math.PI/2 + (Math.random()-0.5)*2.2;
-    const sp = 90 + Math.random()*240;
-    const cols = ['#ff4500','#ff6600','#ffaa00','#ffdd00','#ff2200','#ffee44'];
-    addPart(
-      cx + (Math.random()-0.5)*50, craterY,
-      Math.cos(a)*sp, Math.sin(a)*sp,
-      cols[Math.floor(Math.random()*cols.length)],
-      6 + Math.random()*14,
-      500 + Math.random()*700
-    );
+  const {cx,craterY} = V;
+  for (let i=0;i<8;i++) {
+    const a=-Math.PI/2+(Math.random()-0.5)*2.4;
+    const sp=100+Math.random()*260;
+    const cols=['#ff4500','#ff6600','#ffaa00','#ffdd00','#ff2200','#ffee44','#fff'];
+    addPart(cx+(Math.random()-0.5)*55,craterY,Math.cos(a)*sp,Math.sin(a)*sp,cols[Math.floor(Math.random()*cols.length)],7+Math.random()*14,500+Math.random()*700);
   }
 }
 
-// ---- Draw helpers ----
-function rrect(x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x+r, y);
-  ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y,   x+w,   y+r);
-  ctx.lineTo(x+w,   y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
-  ctx.lineTo(x+r,   y+h); ctx.quadraticCurveTo(x,   y+h, x,     y+h-r);
-  ctx.lineTo(x,     y+r); ctx.quadraticCurveTo(x,   y,   x+r,   y);
-  ctx.closePath();
-}
-function em(e, x, y, sz, alpha=1) {
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.font = sz+'px serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(e, x, y);
-  ctx.restore();
+function spawnFireBreath(dragon) {
+  // Particles fly from dragon toward crater
+  const {cx,craterY} = V;
+  for (let i=0;i<4;i++) {
+    const spread = (Math.random()-0.5)*0.5;
+    const dx = cx - dragon.x + (Math.random()-0.5)*30;
+    const dy = craterY - dragon.y + (Math.random()-0.5)*20;
+    const len = Math.hypot(dx,dy);
+    const spd = 100+Math.random()*120;
+    const cols=['#ff6600','#ff9900','#ffcc00','#ff4400','#ffff44'];
+    addPart(dragon.x,dragon.y,dx/len*spd+(Math.random()-0.5)*40,dy/len*spd+(Math.random()-0.5)*40,cols[Math.floor(Math.random()*cols.length)],5+Math.random()*9,300+Math.random()*400);
+  }
 }
 
-// ---- Main draw ----
+// ---- Draw ----
 function draw(ts) {
-  const W = canvas.width, H = canvas.height;
-  const groundY = H - 80;
-  const cx = W / 2;
-  const vh  = Math.min(H * 0.53, 390);
-  const vbw = vh * 0.58;
-  const craterW = 55;
-  const craterY = groundY - vh;
+  const W=canvas.width, H=canvas.height;
+  const groundY=H-80, cx=W/2;
+  const vh=Math.min(H*0.53,390), vbw=vh*0.58, craterW=55, craterY=groundY-vh;
+  V={cx,groundY,vh,vbw,craterW,craterY};
 
-  V = { cx, groundY, vh, vbw, craterW, craterY };
+  const hot = STATE==='erupting'||STATE==='over';
 
   // Sky
-  const erupting = STATE === 'erupting' || STATE === 'over';
-  const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-  sky.addColorStop(0, erupting ? '#4a1300' : '#1a6dc0');
-  sky.addColorStop(1, erupting ? '#cc4400' : '#7ec8e3');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
+  const sky=ctx.createLinearGradient(0,0,0,groundY);
+  sky.addColorStop(0, hot?'#4a1300':'#1a6dc0');
+  sky.addColorStop(1, hot?'#cc4400':'#7ec8e3');
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
 
-  // Floating clouds (only pre-eruption)
-  if (!erupting) drawClouds(W, ts);
+  if (!hot) drawClouds(W,ts);
 
   // Ground
-  ctx.fillStyle = '#5aaa3a';
-  ctx.fillRect(0, groundY, W, H - groundY);
-  ctx.fillStyle = '#6cba4a';
-  ctx.fillRect(0, groundY, W, 14);
+  ctx.fillStyle='#5aaa3a'; ctx.fillRect(0,groundY,W,H-groundY);
+  ctx.fillStyle='#6cba4a'; ctx.fillRect(0,groundY,W,14);
 
-  // Volcano body
-  const vg = ctx.createLinearGradient(cx-vbw, 0, cx+vbw, 0);
-  vg.addColorStop(0,   '#3a1c0a');
-  vg.addColorStop(0.38,'#7a3a18');
-  vg.addColorStop(0.55,'#9b5020');
-  vg.addColorStop(1,   '#4a2010');
+  // Volcano
+  const vg=ctx.createLinearGradient(cx-vbw,0,cx+vbw,0);
+  vg.addColorStop(0,'#3a1c0a'); vg.addColorStop(0.38,'#7a3a18'); vg.addColorStop(0.55,'#9b5020'); vg.addColorStop(1,'#4a2010');
   ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.45)';
-  ctx.shadowBlur = 22;
-  ctx.shadowOffsetX = 12;
+  ctx.shadowColor='rgba(0,0,0,0.45)'; ctx.shadowBlur=22; ctx.shadowOffsetX=12;
   ctx.beginPath();
-  ctx.moveTo(cx-vbw, groundY);
-  ctx.lineTo(cx-craterW, craterY);
-  ctx.lineTo(cx+craterW, craterY);
-  ctx.lineTo(cx+vbw, groundY);
-  ctx.closePath();
-  ctx.fillStyle = vg;
-  ctx.fill();
+  ctx.moveTo(cx-vbw,groundY); ctx.lineTo(cx-craterW,craterY); ctx.lineTo(cx+craterW,craterY); ctx.lineTo(cx+vbw,groundY);
+  ctx.closePath(); ctx.fillStyle=vg; ctx.fill();
   ctx.restore();
 
-  // Lava flows
-  if (lavaP > 0) drawLavaFlows(cx, groundY, vh, vbw, craterW, craterY);
+  if (lavaP>0) drawLavaFlows(cx,groundY,vh,vbw,craterW,craterY);
 
-  // Crater dark hole
-  ctx.beginPath();
-  ctx.ellipse(cx, craterY, craterW+4, 16, 0, 0, Math.PI*2);
-  ctx.fillStyle = '#110500';
-  ctx.fill();
+  // Crater
+  ctx.beginPath(); ctx.ellipse(cx,craterY,craterW+4,16,0,0,Math.PI*2); ctx.fillStyle='#110500'; ctx.fill();
 
-  // Crater glow pulse
-  const pulse = 0.72 + Math.sin(ts/480)*0.28;
-  const cg = ctx.createRadialGradient(cx, craterY, 0, cx, craterY, craterW+22);
-  cg.addColorStop(0,   `rgba(255,${Math.floor(90+pulse*90)},0,${0.95*pulse})`);
+  // Crater glow
+  const pulse=0.72+Math.sin(ts/480)*0.28;
+  const cg=ctx.createRadialGradient(cx,craterY,0,cx,craterY,craterW+22);
+  cg.addColorStop(0,`rgba(255,${Math.floor(90+pulse*90)},0,${0.95*pulse})`);
   cg.addColorStop(0.45,`rgba(255,55,0,${0.45*pulse})`);
-  cg.addColorStop(1,   'rgba(255,0,0,0)');
-  ctx.beginPath();
-  ctx.ellipse(cx, craterY, craterW+22, 28, 0, 0, Math.PI*2);
-  ctx.fillStyle = cg;
-  ctx.fill();
+  cg.addColorStop(1,'rgba(255,0,0,0)');
+  ctx.beginPath(); ctx.ellipse(cx,craterY,craterW+22,28,0,0,Math.PI*2); ctx.fillStyle=cg; ctx.fill();
 
-  // Smoke / fire puffs above crater
-  drawPuffs(cx, craterY, ts);
-
-  // Particles
+  drawPuffs(cx,craterY,ts);
   drawParticles();
-
-  // Dino
-  drawDino(groundY, ts);
-
-  // Dragons
   drawDragons(ts);
-
-  // HUD timer bar
-  if (STATE === 'erupting') drawTimerBar(W, H);
+  drawDinos(ts);
+  if (STATE==='erupting') drawTimerBar(W,H);
 }
 
-function drawClouds(W, ts) {
-  const clouds = [
-    { x: ((ts/22000) % 1.3) * W * 1.3 - W*0.15, y: W*0.05, sz: 56 },
-    { x: ((ts/30000+0.5) % 1.3) * W * 1.3 - W*0.15, y: W*0.09, sz: 72 },
-    { x: ((ts/18000+0.8) % 1.3) * W * 1.3 - W*0.15, y: W*0.04, sz: 44 },
-  ];
-  clouds.forEach(c => em('☁️', c.x, c.y, c.sz, 0.75));
+function drawClouds(W,ts) {
+  [[((ts/22000)%1.3)*W*1.3-W*0.15, W*0.05, 56],
+   [((ts/30000+0.5)%1.3)*W*1.3-W*0.15, W*0.09, 72],
+   [((ts/18000+0.8)%1.3)*W*1.3-W*0.15, W*0.04, 44]
+  ].forEach(([x,y,sz])=>em('☁️',x,y,sz,0.75));
 }
 
-function drawLavaFlows(cx, groundY, vh, vbw, craterW, craterY) {
-  const streams = [
-    { fx: cx - craterW*0.55, tx: cx - vbw,        delay: 0    },
-    { fx: cx - craterW*0.28, tx: cx - vbw*0.52,   delay: 0.04 },
-    { fx: cx + craterW*0.55, tx: cx + vbw,        delay: 0    },
-    { fx: cx + craterW*0.28, tx: cx + vbw*0.52,   delay: 0.04 },
+function drawLavaFlows(cx,groundY,vh,vbw,craterW,craterY) {
+  const streams=[
+    {fx:cx-craterW*0.55, tx:cx-vbw,       delay:0   },
+    {fx:cx-craterW*0.28, tx:cx-vbw*0.52,  delay:0.04},
+    {fx:cx+craterW*0.55, tx:cx+vbw,       delay:0   },
+    {fx:cx+craterW*0.28, tx:cx+vbw*0.52,  delay:0.04},
   ];
-
-  streams.forEach(s => {
-    const p = Math.max(0, (lavaP - s.delay) / (1 - s.delay));
-    if (p <= 0) return;
-    const steps = 42;
-    const drawn = Math.floor(steps * p);
-
-    for (let i = 0; i < drawn; i++) {
-      const t = i / steps;
-      const wx = s.fx + (s.tx - s.fx) * t + Math.sin(t*16 + s.fx*0.04)*7;
-      const wy = craterY + (groundY - craterY) * t;
-      const heat = 1 - t * 0.55;
-      const g2  = Math.floor(heat * 130);
-      const sz  = Math.max((13 - t*6) * (1 + Math.sin(t*22)*0.18), 4);
-
-      const lg = ctx.createRadialGradient(wx, wy, 0, wx, wy, sz);
-      lg.addColorStop(0,   `rgba(255,${g2+65},55,0.96)`);
-      lg.addColorStop(0.5, `rgba(255,${g2},0,0.8)`);
-      lg.addColorStop(1,   `rgba(200,30,0,0)`);
-      ctx.beginPath();
-      ctx.arc(wx, wy, sz, 0, Math.PI*2);
-      ctx.fillStyle = lg;
-      ctx.fill();
+  streams.forEach(s=>{
+    const p=Math.max(0,(lavaP-s.delay)/(1-s.delay));
+    if(p<=0) return;
+    const steps=42, drawn=Math.floor(steps*p);
+    for(let i=0;i<drawn;i++){
+      const t=i/steps;
+      const wx=s.fx+(s.tx-s.fx)*t+Math.sin(t*16+s.fx*0.04)*7;
+      const wy=craterY+(groundY-craterY)*t;
+      const heat=1-t*0.55, g2=Math.floor(heat*130), sz=Math.max((13-t*6)*(1+Math.sin(t*22)*0.18),4);
+      const lg=ctx.createRadialGradient(wx,wy,0,wx,wy,sz);
+      lg.addColorStop(0,`rgba(255,${g2+65},55,0.96)`);
+      lg.addColorStop(0.5,`rgba(255,${g2},0,0.8)`);
+      lg.addColorStop(1,`rgba(200,30,0,0)`);
+      ctx.beginPath(); ctx.arc(wx,wy,sz,0,Math.PI*2); ctx.fillStyle=lg; ctx.fill();
     }
   });
 }
 
-function drawPuffs(cx, craterY, ts) {
-  const n = STATE === 'erupting' ? 6 : 3;
-  for (let i = 0; i < n; i++) {
-    const cyc = ((ts/2100) + i/n) % 1;
-    const x   = cx + Math.sin(cyc*11)*18;
-    const y   = craterY - cyc*95 - 8;
-    const r   = 10 + cyc*28;
-    const a   = (1 - cyc) * (STATE === 'erupting' ? 0.72 : 0.32);
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI*2);
-    ctx.fillStyle = STATE === 'erupting'
-      ? `rgba(255,${Math.floor(55+cyc*35)},0,${a})`
-      : `rgba(190,190,190,${a})`;
+function drawPuffs(cx,craterY,ts) {
+  const n=STATE==='erupting'?6:3;
+  for(let i=0;i<n;i++){
+    const cyc=((ts/2100)+i/n)%1;
+    const x=cx+Math.sin(cyc*11)*18, y=craterY-cyc*95-8, r=10+cyc*28;
+    const a=(1-cyc)*(STATE==='erupting'?0.72:0.32);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=STATE==='erupting'?`rgba(255,${Math.floor(55+cyc*35)},0,${a})`:`rgba(190,190,190,${a})`;
     ctx.fill();
   }
 }
 
 function drawParticles() {
-  const now = Date.now();
-  particles = particles.filter(p => now - p.born < p.life);
-  particles.forEach(p => {
-    const age = (now - p.born) / 1000;
-    const t   = (now - p.born) / p.life;
-    const x   = p.x + p.vx * age;
-    const y   = p.y + p.vy * age + 0.5 * 420 * age * age;
-    ctx.globalAlpha = (1-t) * 0.88;
-    ctx.beginPath();
-    ctx.arc(x, y, p.sz * (1 - t*0.5), 0, Math.PI*2);
-    ctx.fillStyle = p.col;
-    ctx.fill();
-    ctx.globalAlpha = 1;
+  const now=Date.now();
+  particles=particles.filter(p=>now-p.born<p.life);
+  particles.forEach(p=>{
+    const age=(now-p.born)/1000, t=(now-p.born)/p.life;
+    const x=p.x+p.vx*age, y=p.y+p.vy*age+0.5*420*age*age;
+    ctx.globalAlpha=(1-t)*0.88;
+    ctx.beginPath(); ctx.arc(x,y,p.sz*(1-t*0.5),0,Math.PI*2);
+    ctx.fillStyle=p.col; ctx.fill();
+    ctx.globalAlpha=1;
   });
 }
 
-function drawDino(groundY, ts) {
-  const bx = Math.min(85, canvas.width * 0.08);
-  const x  = bx + 5;
-  const y  = groundY - 8;
-  const sz = Math.min(88, canvas.width * 0.1);
+// Dragons: draw on volcano slopes; animate fire breath during roaring/erupting
+function drawDragons(ts) {
+  if (!V.cx || dragonData.length===0) return;
+  const now=Date.now();
 
-  ctx.save();
-  if (STATE === 'roaring') {
-    const shake = Math.sin(ts/55) * 7;
-    const scl   = 1.08 + Math.sin(ts/75) * 0.1;
-    ctx.translate(x + shake, y);
-    ctx.scale(scl, scl);
-    ctx.translate(-x, -y);
-  }
-  em('🦕', x, y - sz/2, sz);
-  ctx.restore();
+  dragonData.forEach(d=>{
+    const roarAnim = (STATE==='roaring'||STATE==='erupting');
+    const bob = roarAnim ? Math.sin(now/200)*5 : Math.sin(now/900+d.x)*5;
+    const scale = roarAnim ? 1.1+Math.sin(now/150)*0.08 : 1;
 
-  // Roar speech bubble
-  if (STATE === 'roaring') {
-    const bx2 = x + sz*0.7;
-    const by2 = y - sz*1.1 + Math.sin(ts/130)*5;
     ctx.save();
-    ctx.font = 'bold ' + Math.min(26, canvas.width*0.03) + 'px Arial';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 4;
-    ctx.strokeText('ROAARRR!! 🔥', bx2, by2);
-    ctx.fillStyle = '#ffee00';
-    ctx.fillText('ROAARRR!! 🔥', bx2, by2);
+    if (roarAnim) {
+      ctx.shadowColor='#ff6600'; ctx.shadowBlur=18+Math.sin(now/120)*8;
+    }
+    // Mirror left-facing dragon
+    if (d.facing==='left') {
+      ctx.translate(d.x, d.y+bob);
+      ctx.scale(-scale, scale);
+      ctx.translate(-d.x, -(d.y+bob));
+    }
+    em('🐉', d.x, d.y+bob, Math.min(62, canvas.width*0.075)*scale);
     ctx.restore();
-  }
+
+    // Fire breath label
+    if (STATE==='roaring') {
+      const alpha=0.6+Math.sin(now/160)*0.4;
+      ctx.save(); ctx.globalAlpha=alpha;
+      ctx.font='bold '+Math.min(20,canvas.width*0.024)+'px Arial';
+      ctx.textAlign='center'; ctx.strokeStyle='#000'; ctx.lineWidth=3;
+      ctx.strokeText('🔥 FIRE!', d.x, d.y+bob-52);
+      ctx.fillStyle='#ffcc00';
+      ctx.fillText('🔥 FIRE!', d.x, d.y+bob-52);
+      ctx.restore();
+    }
+  });
 }
 
-function drawDragons(ts) {
-  const now = Date.now();
-  dragons.forEach(d => {
-    if (d.st === 'saved') {
-      const t = Math.min(1, (now - d.savedAt) / 1050);
-      if (t >= 1) return;
-      const fy = d.y - t * t * 290;
-      const fx = d.x + Math.sin(t*9) * 38;
-      em(d.emoji, fx, fy, 60 + t*28, 1 - t*t);
-      // Sparkles
-      if (t < 0.65) {
-        for (let i = 0; i < 4; i++) {
-          const sa = (i/4)*Math.PI*2 + now/190;
-          em('⭐', fx + Math.cos(sa)*44, fy + Math.sin(sa)*26, 22, (1-t)*0.85);
+// Dinos: at the bottom, need clicking
+function drawDinos(ts) {
+  const now=Date.now();
+  dinos.forEach(d=>{
+    if (d.st==='saved') {
+      const t=Math.min(1,(now-d.savedAt)/1000);
+      if(t>=1) return;
+      // Run away to the nearest edge
+      const dir = d.x < V.cx ? -1 : 1;
+      const runX=d.x+dir*t*t*400;
+      const runY=d.y-Math.sin(t*Math.PI)*40; // little bounce as runs
+      em(d.emoji, runX, runY, 64, 1-t*t);
+      if(t<0.55) {
+        for(let i=0;i<3;i++){
+          const sa=(i/3)*Math.PI*2+now/190;
+          em('⭐',runX+Math.cos(sa)*42,runY+Math.sin(sa)*24-20,20,(1-t)*0.85);
         }
       }
 
-    } else if (d.st === 'hit') {
-      const t = Math.min(1, (now - d.hitAt) / 750);
-      if (t >= 1) return;
-      em('💥', d.x, d.y, 68 + t*20, 1-t);
+    } else if (d.st==='hit') {
+      const t=Math.min(1,(now-d.hitAt)/700);
+      if(t>=1) return;
+      em('💥',d.x,d.y,68+t*20,1-t);
 
     } else {
-      // Alive, bobbing
-      const bob = Math.sin(now/800 + d.bob) * 7;
-      const ey  = d.y + bob;
+      const bob=Math.sin(now/780+d.bob)*7;
+      const ey=d.y+bob;
 
-      // Warning glow when lava close
-      if (STATE === 'erupting') {
-        const close  = lavaP > d.dist - 0.18;
-        const urgent = lavaP > d.dist - 0.06;
-        if (close) {
+      if(STATE==='erupting'){
+        const close=lavaP>d.dist-0.2, urgent=lavaP>d.dist-0.06;
+        if(close){
           ctx.save();
-          ctx.shadowColor = urgent ? '#ff0000' : '#ff7700';
-          ctx.shadowBlur  = (urgent ? 28 : 16) * (0.6 + Math.sin(now/130)*0.4);
-          em(d.emoji, d.x, ey, 62);
+          ctx.shadowColor=urgent?'#ff0000':'#ff7700';
+          ctx.shadowBlur=(urgent?28:16)*(0.6+Math.sin(now/130)*0.4);
+          em(d.emoji,d.x,ey,64);
           ctx.restore();
         } else {
-          em(d.emoji, d.x, ey, 62);
+          em(d.emoji,d.x,ey,64);
         }
-        // "SAVE ME!" label
-        const fade = 0.55 + Math.sin(now/240)*0.45;
-        ctx.save();
-        ctx.globalAlpha = fade;
-        ctx.font = 'bold ' + Math.min(17, canvas.width*0.021) + 'px Arial';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
-        ctx.strokeText('👆 CLICK ME!', d.x, ey - 50);
-        ctx.fillStyle = '#fff';
-        ctx.fillText('👆 CLICK ME!', d.x, ey - 50);
+        // "CLICK ME!" prompt
+        const fade=0.55+Math.sin(now/240)*0.45;
+        ctx.save(); ctx.globalAlpha=fade;
+        ctx.font='bold '+Math.min(18,canvas.width*0.022)+'px Arial';
+        ctx.textAlign='center'; ctx.strokeStyle='#000'; ctx.lineWidth=3;
+        ctx.strokeText('👆 SAVE ME!',d.x,ey-56);
+        ctx.fillStyle='#fff'; ctx.fillText('👆 SAVE ME!',d.x,ey-56);
         ctx.restore();
       } else {
-        em(d.emoji, d.x, ey, 62);
+        // Idle — tiny run-in-place bounce
+        const runBob=Math.abs(Math.sin(now/260+d.bob))*6;
+        em(d.emoji,d.x,ey-runBob,62);
       }
     }
   });
 }
 
-function drawTimerBar(W, H) {
-  const rem  = 1 - lavaP;
-  const bw   = Math.min(W * 0.38, 260);
-  const bx   = W/2 - bw/2;
-  const by   = H - 88;
-  const bh   = 18;
-
-  ctx.fillStyle = 'rgba(0,0,0,0.55)';
-  rrect(bx-2, by-2, bw+4, bh+4, 6);
-  ctx.fill();
-
-  const col = rem > 0.5 ? '#44dd44' : rem > 0.25 ? '#ffaa00' : '#ff2200';
-  ctx.fillStyle = col;
-  rrect(bx, by, Math.max(bw*rem, 0), bh, 4);
-  ctx.fill();
+function drawTimerBar(W,H) {
+  const rem=1-lavaP, bw=Math.min(W*0.38,260), bx=W/2-bw/2, by=H-90, bh=18;
+  ctx.fillStyle='rgba(0,0,0,0.55)'; rrect(bx-2,by-2,bw+4,bh+4,6); ctx.fill();
+  ctx.fillStyle=rem>0.5?'#44dd44':rem>0.25?'#ffaa00':'#ff2200';
+  rrect(bx,by,Math.max(bw*rem,0),bh,4); ctx.fill();
 }
 
-// ---- Game loop ----
-let raf;
+function rrect(x,y,w,h,r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function em(e,x,y,sz,alpha=1) {
+  ctx.save(); ctx.globalAlpha=alpha;
+  ctx.font=sz+'px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(e,x,y); ctx.restore();
+}
+
+// ---- Loop ----
 function loop(ts) {
-  if (STATE !== 'title') {
-    if (STATE === 'erupting') {
-      lavaP = Math.min(1, (Date.now() - eruptStart) / ERUPT_MS);
+  if (STATE!=='title') {
+    if (STATE==='erupting') {
+      lavaP=Math.min(1,(Date.now()-eruptStart)/ERUPT_MS);
       checkGameOver();
+    }
+    // Fire breath particles during roaring
+    if ((STATE==='roaring'||STATE==='erupting') && Math.random()<0.35 && dragonData.length) {
+      spawnFireBreath(dragonData[Math.floor(Math.random()*dragonData.length)]);
+      if (Math.random()<0.3) sfxFireBreath();
     }
     draw(ts);
   }
-  raf = requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
 }
 
-// ---- Logic ----
+// ---- Game logic ----
 function checkGameOver() {
-  if (STATE !== 'erupting') return;
-  // Lava hits dragons
-  dragons.forEach(d => {
-    if (d.st === 'alive' && lavaP >= d.dist) {
-      d.st = 'hit'; d.hitAt = Date.now(); sfxHit();
-    }
+  dinos.forEach(d=>{
+    if(d.st==='alive'&&lavaP>=d.dist){ d.st='hit'; d.hitAt=Date.now(); sfxHit(); }
   });
-  const allDone = dragons.every(d => d.st !== 'alive');
-  if (allDone || lavaP >= 1) {
-    STATE = 'over';
-    setTimeout(showResults, 950);
+  if (dinos.every(d=>d.st!=='alive')||lavaP>=1) {
+    STATE='over';
+    setTimeout(showResults,950);
   }
 }
 
 function onRoar() {
-  if (STATE !== 'ready') return;
-  document.getElementById('roarBtn').disabled = true;
-  document.getElementById('instrBar').textContent = '🌋 The volcano is WAKING UP! Save the dragons!';
-  STATE = 'roaring';
+  if(STATE!=='ready') return;
+  document.getElementById('roarBtn').disabled=true;
+  document.getElementById('instrBar').textContent='🐉 The dragons are breathing FIRE! Oh no!';
+  STATE='roaring';
   sfxRoar();
 
-  setTimeout(() => {
+  setTimeout(()=>{
     sfxBoom();
-    STATE = 'erupting';
-    eruptStart = Date.now();
-    document.getElementById('roarBtn').style.display = 'none';
-    document.getElementById('instrBar').textContent = '🐉 CLICK the dragons to save them! HURRY!';
+    STATE='erupting';
+    eruptStart=Date.now();
+    document.getElementById('roarBtn').style.display='none';
+    document.getElementById('instrBar').textContent='🦕 CLICK the dinosaurs to help them ESCAPE! Quick!';
     spawnBurst();
-    eruptInterval = setInterval(() => { if (STATE === 'erupting') spawnBurst(); }, 280);
-  }, 2300);
+    eruptInterval=setInterval(()=>{ if(STATE==='erupting') spawnBurst(); },280);
+  }, 2400);
 }
 
-function handleTap(ex, ey) {
-  if (STATE !== 'erupting') return;
-  const now = Date.now();
-  dragons.forEach(d => {
-    if (d.st !== 'alive') return;
-    const bob  = Math.sin(now/800 + d.bob) * 7;
-    const dist = Math.hypot(ex - d.x, ey - (d.y + bob));
-    if (dist < 56) {
-      d.st = 'saved'; d.savedAt = Date.now();
-      savedCount++;
+function handleTap(ex,ey) {
+  if(STATE!=='erupting') return;
+  const now=Date.now();
+  dinos.forEach(d=>{
+    if(d.st!=='alive') return;
+    const bob=Math.sin(now/780+d.bob)*7;
+    if(Math.hypot(ex-d.x, ey-(d.y+bob))<58){
+      d.st='saved'; d.savedAt=Date.now(); savedCount++;
       sfxSave();
-      document.getElementById('scoreDisplay').textContent = `🐉 ${savedCount} / ${dragons.length}`;
+      document.getElementById('scoreDisplay').textContent=`🦕 ${savedCount} / ${dinos.length}`;
     }
   });
 }
 
 function showResults() {
-  if (eruptInterval) { clearInterval(eruptInterval); eruptInterval = null; }
-  document.getElementById('instrBar').style.display  = 'none';
-  document.getElementById('scoreDisplay').style.display = 'none';
+  if(eruptInterval){clearInterval(eruptInterval);eruptInterval=null;}
+  document.getElementById('instrBar').style.display='none';
+  document.getElementById('scoreDisplay').style.display='none';
+  const total=dinos.length;
+  const emEl=document.getElementById('resEmoji');
+  const titEl=document.getElementById('resTitle');
+  const txtEl=document.getElementById('resText');
 
-  const total = dragons.length;
-  const el    = document.getElementById('resultsScreen');
-  const emEl  = document.getElementById('resEmoji');
-  const titEl = document.getElementById('resTitle');
-  const txtEl = document.getElementById('resText');
-
-  if (savedCount === total) {
-    emEl.textContent  = '🏆🐉🌟';
-    titEl.textContent = 'YOU SAVED THEM ALL!!';
-    titEl.style.color = '#ffcc00';
-    txtEl.textContent = `Amazing! All ${total} dragons are safe! You're a HERO! 🦸`;
+  if(savedCount===total){
+    emEl.textContent='🏆🦕🏆'; titEl.textContent='ALL DINOS ESCAPED!!';
+    titEl.style.color='#ffcc00';
+    txtEl.textContent=`You saved ALL ${total} dinosaurs! The dragons are impressed! 🐉🔥`;
     sfxWin();
-  } else if (savedCount === 0) {
-    emEl.textContent  = '😢🌋💔';
-    titEl.textContent = 'Oh no!';
-    titEl.style.color = '#ff5555';
-    txtEl.textContent = `The lava got all the dragons! Try again — you can save them! 💪`;
+  } else if(savedCount===0){
+    emEl.textContent='😢🌋💔'; titEl.textContent='Oh no!';
+    titEl.style.color='#ff5555';
+    txtEl.textContent=`The lava got all the dinos! Try again — be faster! 🦕💨`;
   } else {
-    emEl.textContent  = '⭐🐉✨';
-    titEl.textContent = `${savedCount} Dragons Saved!`;
-    titEl.style.color = '#ffaa00';
-    txtEl.textContent = `You saved ${savedCount} out of ${total} dragons! Can you save ALL of them next time?`;
+    emEl.textContent='⭐🦕✨'; titEl.textContent=`${savedCount} Dinos Escaped!`;
+    titEl.style.color='#ffaa00';
+    txtEl.textContent=`You saved ${savedCount} out of ${total} dinosaurs! Can you save them ALL next time?`;
     sfxWin();
   }
-
-  el.style.display = 'flex';
+  document.getElementById('resultsScreen').style.display='flex';
 }
 
 function startGame() {
-  document.getElementById('titleScreen').style.display  = 'none';
-  document.getElementById('instrBar').style.display     = 'block';
-  document.getElementById('scoreDisplay').style.display = 'block';
-  document.getElementById('roarBtn').style.display      = 'block';
-  document.getElementById('roarBtn').disabled           = false;
-
-  savedCount = 0; lavaP = 0; particles = [];
-  STATE = 'ready';
-  buildDragons();
-  document.getElementById('scoreDisplay').textContent = '🐉 0 / 4';
-  document.getElementById('instrBar').textContent     = '🦕 Press ROAR to wake up the volcano!';
+  document.getElementById('titleScreen').style.display='none';
+  document.getElementById('instrBar').style.display='block';
+  document.getElementById('scoreDisplay').style.display='block';
+  document.getElementById('roarBtn').style.display='block';
+  document.getElementById('roarBtn').disabled=false;
+  savedCount=0; lavaP=0; particles=[];
+  STATE='ready';
+  buildScene();
+  document.getElementById('scoreDisplay').textContent='🦕 0 / 4';
+  document.getElementById('instrBar').textContent='🐉 Press ROAR — the dragons will blow up the volcano!';
 }
 
 function resetGame() {
-  document.getElementById('resultsScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display='none';
   startGame();
 }
 
 // ---- Input ----
-canvas.addEventListener('click', e => {
-  const r  = canvas.getBoundingClientRect();
-  const sx = canvas.width  / r.width;
-  const sy = canvas.height / r.height;
-  handleTap((e.clientX - r.left)*sx, (e.clientY - r.top)*sy);
+canvas.addEventListener('click',e=>{
+  const r=canvas.getBoundingClientRect();
+  handleTap((e.clientX-r.left)*(canvas.width/r.width),(e.clientY-r.top)*(canvas.height/r.height));
 });
-canvas.addEventListener('touchstart', e => {
+canvas.addEventListener('touchstart',e=>{
   e.preventDefault();
-  const r  = canvas.getBoundingClientRect();
-  const sx = canvas.width  / r.width;
-  const sy = canvas.height / r.height;
-  Array.from(e.changedTouches).forEach(t =>
-    handleTap((t.clientX - r.left)*sx, (t.clientY - r.top)*sy)
-  );
-}, { passive: false });
+  const r=canvas.getBoundingClientRect();
+  Array.from(e.changedTouches).forEach(t=>handleTap((t.clientX-r.left)*(canvas.width/r.width),(t.clientY-r.top)*(canvas.height/r.height)));
+},{passive:false});
 
-// ---- Wiring ----
-document.getElementById('startBtn').addEventListener('click',     () => { getAC(); startGame(); });
-document.getElementById('roarBtn').addEventListener('click',      onRoar);
-document.getElementById('playAgainBtn').addEventListener('click', resetGame);
+document.getElementById('startBtn').addEventListener('click',()=>{getAC();startGame();});
+document.getElementById('roarBtn').addEventListener('click',onRoar);
+document.getElementById('playAgainBtn').addEventListener('click',resetGame);
 
-// ---- Boot ----
 requestAnimationFrame(loop);
 </script>
 </body>
